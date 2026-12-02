@@ -24,10 +24,12 @@
    COLOUR noche verde pino, caja roja, puertas en blanco, dorado, rosa, verde y vino
    TYPE Mountains of Christmas para el título, DM Serif Display para números, Nunito Sans para texto
    LAYOUT escena de ancho completo con el título; barra de pestañas; caja 6×4, 4 columnas a 720px y 3 en el teléfono */
-:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-enter:cubic-bezier(.22,1,.36,1);--m-in:150ms;--m-out:120ms;--m-press:90ms;color-scheme:dark;--night:#0b2c23;--night2:#071d17;--red:#c21f3a;--red2:#8f1428;--gold:#f4c542;--pink:#ffe3e8;--pine:#1d6b4f;--ink:#fff;--soft:#cfe3d8;--dark:#1a2420;--mut:#5d6b65;--line:#d6dfda}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-enter:cubic-bezier(.22,1,.36,1);--m-in:150ms;--m-out:120ms;--m-press:90ms;color-scheme:dark;--night:#0b2c23;--night2:#071d17;--red:#c21f3a;--red2:#8f1428;--gold:#f4c542;--pink:#ffe3e8;--pine:#1d6b4f;--ink:#fff;--soft:#cfe3d8;--dark:#1a2420;--mut:#5d6b65;--line:#d6dfda;--ok:#1d7a46;--ok-bg:#e6f5ec;--ok-line:#9fd0b2;--warn-bg:#fff1c9;--warn-ink:#7a5600;--paper-line:#f3d6dc}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+::selection{background:var(--gold);color:var(--dark)}
+input,select{caret-color:var(--red);accent-color:var(--red)}
+html{scrollbar-color:var(--pine) var(--night2);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
 button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body{background:var(--night);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
 .hero{position:relative;height:calc(clamp(210px,27vw,330px) + env(safe-area-inset-top,0px));overflow:hidden;background:#06201a}
@@ -74,19 +76,21 @@ main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px,env(safe-area-inse
 .c2 .lid{background:var(--pink);color:var(--red2)}
 .c3 .lid{background:var(--pine);color:#fff}
 .c4 .lid{background:var(--red2);color:#ffd9df}
-.door.today .lid{box-shadow:0 0 0 4px var(--gold),0 0 26px 6px rgb(244 197 66/.6)}
+.door.today .lid{box-shadow:inset 0 0 0 4px var(--gold),0 6px 14px -4px rgb(0 0 0/.45)}
+.door.today{z-index:1}
 .door.locked .lid{filter:saturate(.7) brightness(.92)}
 
 .door.waiting .lid{filter:saturate(.6)}
+.door.skel{cursor:default}.door.skel .lid{opacity:.35}
 .door.opening .lid{transform:perspective(700px) rotateY(-112deg);opacity:0;transition:transform 560ms var(--ease-out),opacity 180ms ease-out 380ms}
 .door.opened .lid{display:none}
 .door:not(.opened):not(.opening) .in{visibility:hidden}
-.in{position:absolute;inset:0;border-radius:14px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:3px;overflow:hidden;box-shadow:inset 0 0 0 3px #f3d6dc}
+.in{position:absolute;inset:0;border-radius:14px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:3px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--paper-line)}
 .in .n{font:400 20px/1 "DM Serif Display",serif;color:var(--red)}
 .in .t{font-size:13px;line-height:1.28;font-weight:700;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:0 1 auto;min-height:0}
 .in .k{margin-top:auto;font-size:12px;font-weight:800;color:var(--mut);flex:none;white-space:nowrap}
-.door.done .in{background:#e6f5ec;box-shadow:inset 0 0 0 3px #9fd0b2}
-.door.done .in::after{content:"✓";position:absolute;right:8px;top:6px;width:24px;height:24px;border-radius:50%;background:#1d7a46;color:#fff;font:800 14px/24px "Nunito Sans";text-align:center}
+.door.done .in{background:var(--ok-bg);box-shadow:inset 0 0 0 3px var(--ok-line)}
+.door.done .in::after{content:"";position:absolute;right:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6.5 12.5l3.5 3.5 7.5-8%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/18px no-repeat}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--soft)}
 .legend span{display:flex;gap:8px;align-items:baseline}
 .legend span::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--c)}
@@ -108,8 +112,8 @@ input,select{font:16px "Nunito Sans",sans-serif;border:2px solid var(--line);bor
 .gift::after{content:"";position:absolute;left:50%;top:-34%;width:44%;height:26%;transform:translateX(-50%);border:6px solid var(--gold);border-radius:50% 50% 0 0/100% 100% 0 0;border-bottom:0}
 .gift.empty{background:repeating-linear-gradient(45deg,#eef2f0 0 10px,#e4eae7 10px 20px)}
 .gift.empty::before{background:#dfe6e2}.gift.empty::after{border-color:#cfd8d3}
-.pill{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:4px 12px;background:#e6f5ec;color:#1d7a46}
-.pill.wait{background:#fff1c9;color:#7a5600}
+.pill{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:4px 12px;background:var(--ok-bg);color:var(--ok)}
+.pill.wait{background:var(--warn-bg);color:var(--warn-ink)}
 .code{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f2f5f3;border-radius:12px;padding:10px 12px;margin-top:10px}
 .code code{font:700 16px ui-monospace,monospace;overflow-wrap:anywhere;flex:1 1 180px}
 details{margin-top:14px}summary{cursor:pointer;font-weight:700}
@@ -124,7 +128,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700}
 .mtop svg{width:72px;height:72px;flex:none}
 .mbody{padding:18px 22px 22px}
 .kind{display:inline-block;font-weight:800;font-size:14px;background:var(--pink);color:var(--red);border-radius:999px;padding:4px 12px}
-.kind.buy{background:#fff1c9;color:#7a5600}
+.kind.buy{background:var(--warn-bg);color:var(--warn-ink)}
 .txt{font-size:21px;line-height:1.35;font-weight:700;margin:10px 0 6px}
 .by{font-size:14px;color:var(--mut);margin:0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:#fff;color:var(--dark);padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgb(0 0 0/.35);opacity:0;pointer-events:none;transition:opacity 400ms ease,transform 400ms ease;z-index:10;max-width:calc(100% - 32px)}
@@ -136,7 +140,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700}
 #snow.paused i{animation-play-state:paused}
 @media(max-width:520px){.in .k{display:none}.in .t{-webkit-line-clamp:4}}
 @media(max-width:360px){.in .t{-webkit-line-clamp:3}}
-.door.buy .in{box-shadow:inset 0 0 0 3px #f4c542}
+.door.buy .in{background:#fff6d6;box-shadow:inset 0 0 0 3px #f6e3a6}
 /* Entrada de la escena: una vez al cargar */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes settle{from{transform:scale(1.05)}}
@@ -237,7 +241,7 @@ const colorOf=n=>(n*3)%5, iconOf=n=>ICONS[(n*5)%8];
 {let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
  $('#stars').innerHTML=Array.from({length:70},()=>`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*170).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`).join('');
  const tree=(x,y,h)=>`<use href="#pine" x="${x}" y="${y-h}" width="${h*.6}" height="${h}"/>`;
- $('#backTrees').innerHTML=[[520,214,70],[600,206,90],[690,202,64],[760,196,96],[850,190,74],[930,192,88],[1010,196,66],[1100,198,92],[60,212,60],[140,206,78]].map(a=>tree(...a)).join('');
+ $('#backTrees').innerHTML=[[520,214,70],[600,206,90],[690,202,64],[760,196,96],[850,190,74],[930,192,88],[1010,196,66],[1100,198,92],[300,212,58]].map(a=>tree(...a)).join('');
  $('#frontTrees').innerHTML=[[640,250,130],[740,246,104],[880,244,150],[1000,244,116],[1120,240,138],[560,252,84]].map(a=>tree(...a)).join('');
  const pts=[];for(let x=-20;x<=1220;x+=10)pts.push([x,276+Math.sin(x/95)*9]);
  $('#wire').setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L'));
@@ -269,7 +273,7 @@ const icon=(n,cls)=>`<svg class="${cls||'ic'}" viewBox="0 0 40 40" aria-hidden="
 
 /* ---------- calendario ---------- */
 function renderCal(){
-  if(!main){$('#grid').innerHTML='';return}
+  if(!main){$('#grid').innerHTML=Array.from({length:24},(_,i)=>`<div class="door c${colorOf(i+1)} skel" aria-hidden="true"><div class="lid"><b>${i+1}</b></div></div>`).join('');$('#progTxt').textContent='Cargando su calendario…';$('#legend').innerHTML='';return}
   const tn=todayN(),op=main.opened||{},dn=main.done||{};
   $('#grid').innerHTML=Array.from({length:24},(_,i)=>{
     const n=i+1,p=main.asig[i],d=days[n],o=!!op[n]&&!!d,cls=['door','c'+colorOf(n)];
@@ -283,7 +287,7 @@ function renderCal(){
   $('#progTxt').textContent=`${no} de 24 puertas abiertas · ${nd} ${nd===1?'hecha':'hechas'}`;
   $('#meter').style.width=(no/24*100)+'%';
   const miss=['a','b'].filter(p=>!ready(p));
-  $('#legend').innerHTML=(miss.length?`<span style="--c:#fff1c9">Faltan las listas de ${miss.map(p=>esc(pname(p))).join(' y ')}: sus puertas esperan.</span>`:`<span style="--c:#57d08b">Las dos listas están listas y escondidas en las puertas.</span>`)+`<span style="--c:#f4c542">Borde dorado: la puerta de hoy y las cosas para comprar.</span>`;
+  $('#legend').innerHTML=(miss.length?`<span style="--c:var(--warn-bg)">Faltan las listas de ${miss.map(p=>esc(pname(p))).join(' y ')}: sus puertas esperan.</span>`:`<span style="--c:#57d08b">Las dos listas están listas y escondidas en las puertas.</span>`)+`<span style="--c:#f4c542">Borde dorado: la puerta de hoy.</span><span style="--c:#fff6d6">Fondo crema: algo para comprar.</span>`;
 }
 
 function showDay(n){
