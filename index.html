@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro adviento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cálido y festivo para una pareja
+   IDEA un calendario de adviento de cartón impreso con 24 puertitas numeradas
+   PICTURE la cuadrícula de 24 puertas, que se abren con un giro y muestran la acción del día
+   COLOUR verde pino de fondo, puertas en blanco, rojo y dorado; dorado marca "hoy"
+   TYPE DM Serif Display para números y títulos + Nunito Sans
+   LAYOUT título modesto y pestañas arriba, cuadrícula 6×4; 4 columnas a 720px, 3 en el teléfono */
+:root{color-scheme:dark;--bg:#0f3b2e;--bg2:#0b2e23;--ink:#ffffff;--soft:#cfe3d8;--red:#d7263d;--gold:#f2c14e;--paper:#ffffff;--pink:#ffe3e6;--dark:#17231e}
+:root[data-theme=light]{--bg:#0f3b2e}
+:root[data-theme=dark]{--bg:#0a2a20;--bg2:#071f18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a2a20;--bg2:#071f18}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
+h1{font:400 clamp(32px,5vw,50px)/1.05 "DM Serif Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--soft)}
+.tabs{display:flex;gap:6px;background:var(--bg2);padding:5px;border-radius:999px}
+.tabs button{font:800 15px "Nunito Sans",sans-serif;border:0;background:transparent;color:var(--soft);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--dark)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.status{font-size:13px;color:var(--soft);margin-top:4px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--soft)}
+.share code{overflow-wrap:anywhere;color:var(--ink)}
+.share .ghost{padding:6px 12px;min-height:36px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;perspective:1200px}
+.door{position:relative;aspect-ratio:1/1.08;border:0;padding:0;border-radius:14px;cursor:pointer;background:var(--bg2);font:inherit;color:var(--dark);text-align:left}
+.lid{position:absolute;inset:0;border-radius:14px;display:flex;align-items:flex-start;justify-content:flex-start;padding:10px 12px;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .25s .55s;box-shadow:inset 0 -6px 0 rgb(0 0 0/.08),0 2px 0 rgb(0 0 0/.25);backface-visibility:hidden}
+.lid b{font:400 clamp(30px,4.4vw,52px)/1 "DM Serif Display",Georgia,serif}
+.lid i{position:absolute;right:12px;top:50%;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35}
+.c0 .lid{background:var(--paper);color:var(--red)}
+.c1 .lid{background:var(--red);color:#fff}
+.c2 .lid{background:var(--gold);color:var(--dark)}
+.c3 .lid{background:var(--pink);color:var(--red)}
+.door.today .lid{outline:4px solid var(--gold);outline-offset:3px}
+.door.locked .lid{filter:saturate(.75)}
+.door.locked:hover .lid{transform:rotateY(-6deg)}
+.door.opening .lid{transform:rotateY(-108deg);opacity:0}
+.door.opened .lid{display:none}
+.in{position:absolute;inset:0;border-radius:14px;background:var(--paper);padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow:hidden;border:2px dashed #d9cfc2}
+.in .n{font:400 22px/1 "DM Serif Display",serif;color:var(--red)}
+.in .t{font-size:14px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.in .k{margin-top:auto;font-size:13px;font-weight:800;color:#5a6b63}
+.door.done .in{background:#e7f4ec;border-color:#9cc9ad}
+.door.done .in .k::after{content:" · hecho";color:#1d7a46}
+.empty{background:var(--bg2);border-radius:18px;padding:28px;text-align:center}
+.empty h2,.lists h2{font:400 28px/1.1 "DM Serif Display",serif;margin:0 0 8px}
+.cta{font:800 16px "Nunito Sans",sans-serif;background:var(--gold);color:var(--dark);border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.ghost{font:700 15px "Nunito Sans",sans-serif;background:transparent;color:var(--ink);border:2px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);color:var(--dark);border-radius:18px;padding:20px}
+.card .ghost{color:var(--dark);border-color:#cdd6d1}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.who label{font-weight:800;white-space:nowrap}
+input,select{font:16px "Nunito Sans",sans-serif;border:2px solid #cdd6d1;border-radius:10px;padding:9px 10px;min-height:44px;background:#fff;color:var(--dark);width:100%}
+.row{display:grid;grid-template-columns:28px 118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.row span{font:400 20px "DM Serif Display",serif;color:var(--red);text-align:right}
+.count{font-size:14px;color:#5a6b63;margin:4px 0 12px}
+.sealed{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:26px 0 8px}
+.gift{width:100%;height:120px;border-radius:14px;background:linear-gradient(90deg,transparent 46%,var(--gold) 46% 54%,transparent 54%),linear-gradient(transparent 40%,var(--gold) 40% 52%,transparent 52%),var(--red)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;background:var(--bg2);border-radius:18px;padding:16px 20px}
+.foot p{margin:0;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.ov{position:fixed;inset:0;background:rgb(4 20 14/.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.modal{background:var(--paper);color:var(--dark);border-radius:20px;max-width:440px;width:100%;padding:26px;border-top:12px solid var(--red)}
+.modal .day{font:400 52px/1 "DM Serif Display",serif;color:var(--red);margin:0}
+.modal .kind{display:inline-block;margin:10px 0 6px;font-weight:800;font-size:14px;background:var(--pink);color:var(--red);border-radius:999px;padding:4px 12px}
+.modal .kind.buy{background:#fff1c9;color:#7a5600}
+.modal p.txt{font-size:20px;line-height:1.35;font-weight:600;margin:6px 0 10px}
+.modal .by{font-size:14px;color:#5a6b63;margin:0 0 18px}
+.modal .acts{display:flex;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--paper);color:var(--dark);padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgb(0 0 0/.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.row{grid-template-columns:22px 100px minmax(0,1fr)}.in .t{font-size:13px;-webkit-line-clamp:3}}
+@media(prefers-reduced-motion:reduce){.lid{transition:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <header>
+    <div>
+      <h1>Nuestro adviento</h1>
+      <p class="sub">24 puertas, 12 ideas de cada uno. Una por día hasta Navidad.</p>
+      <div class="status" id="status">Conectando…</div>
+      <div class="share"><span>Enlace de este calendario:</span> <code id="shareUrl"></code> <button class="ghost" id="copy">Copiar enlace</button></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-cal" aria-selected="true">Calendario</button>
+      <button role="tab" id="tab-list" aria-selected="false">Nuestras listas</button>
+    </div>
+  </header>
+
+  <section id="v-cal">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="noCal" hidden>
+      <h2>El calendario aún no está armado</h2>
+      <p>Cada uno escribe sus 12 acciones (algo para hacer o para comprar). Cuando estén las 24, las mezclamos en las puertas.</p>
+      <button class="cta" id="goLists">Escribir nuestras listas</button>
+    </div>
+  </section>
+
+  <section id="v-list" hidden>
+    <div class="lists" id="lists"></div>
+    <div class="foot">
+      <p id="armInfo"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="ghost" id="reset" hidden>Volver a mezclar</button>
+        <button class="cta" id="arm">Mezclar y armar el calendario</button>
+      </div>
+    </div>
+    <p class="note">Las listas se guardan cerradas para que lo del otro sea sorpresa. Las puertas se abren el día que les toca (1 al 24 de diciembre).</p>
+  </section>
+</div></div>
+
+<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== PEGA AQUÍ LA CONFIGURACIÓN DE TU PROYECTO FIREBASE ======
+   Firebase console > Configuración del proyecto > Tus apps > Web (</>) */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+/* ================================================================ */
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const P=['a','b'], FALLBACK={a:'Esposo',b:'Esposa'}, KIND={hacer:'Para hacer',comprar:'Para comprar'};
+const blank=()=>({name:'',items:Array.from({length:12},()=>({t:'',k:'hacer'}))});
+const st={lists:{a:blank(),b:blank()},cal:null};
+const editing={a:false,b:false};
+let db=null, tab='cal', armed=false;
+const LS='nuestro-adviento-v1';let LSKEY=LS;
+
+function nameOf(p){return (st.lists[p]&&st.lists[p].name||'').trim()||FALLBACK[p]}
+function filled(p){return (st.lists[p].items||[]).filter(x=>x&&String(x.t||'').trim()).length}
+function norm(l){const b=blank();if(!l)return b;b.name=String(l.name||'');(l.items||[]).slice(0,12).forEach((x,i)=>{b.items[i]={t:String(x&&x.t||''),k:x&&x.k==='comprar'?'comprar':'hacer'}});return b}
+
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LSKEY)||'null');if(j){st.lists.a=norm(j.lists&&j.lists.a);st.lists.b=norm(j.lists&&j.lists.b);st.cal=j.cal||null}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(st))}catch(e){}}
+const chains={};
+function queue(path,fn){chains[path]=(chains[path]||Promise.resolve()).then(fn).catch(e=>{console.error(e);toast('No se pudo guardar, revisa tu conexión')});return chains[path]}
+function writeList(p){saveLocal();if(db){const data=clone(st.lists[p]);return queue('doc',()=>db.fs.updateDoc(db.ref,{['lists.'+p]:data}))}}
+function writeCal(){saveLocal();if(db){const data=st.cal?clone(st.cal):null;return queue('doc',()=>db.fs.updateDoc(db.ref,{cal:data}))}}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+
+function avail(n){
+  if(!st.cal)return false;
+  const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,cy=st.cal.year||y;
+  if(y>cy)return true; if(y<cy||m<12)return false; return d.getDate()>=n;
+}
+function isToday(n){const d=new Date();return d.getMonth()===11&&d.getDate()===n&&d.getFullYear()===(st.cal&&st.cal.year)}
+
+function renderCal(){
+  const has=st.cal&&Array.isArray(st.cal.days)&&st.cal.days.length===24;
+  $('#grid').hidden=!has;$('#noCal').hidden=!!has;
+  if(!has){$('#grid').innerHTML='';return}
+  const op=st.cal.opened||{},dn=st.cal.done||{};
+  $('#grid').innerHTML=st.cal.days.map((d,i)=>{
+    const n=i+1,o=!!op[n],cls=['door','c'+(n*7%4)];
+    if(o)cls.push('opened');else if(!avail(n))cls.push('locked');
+    if(isToday(n))cls.push('today');if(dn[n])cls.push('done');
+    const lbl=o?`Día ${n}: ${d.t}`:(avail(n)?`Abrir la puerta ${n}`:`Puerta ${n}, se abre el ${n} de diciembre`);
+    return `<button class="${cls.join(' ')}" data-n="${n}" aria-label="${esc(lbl)}">
+      <div class="in"><span class="n">${n}</span>${o?`<span class="t">${esc(d.t)}</span><span class="k">${esc(KIND[d.k]||'')}</span>`:''}</div>
+      <div class="lid"><b>${n}</b><i></i></div></button>`}).join('');
+}
+
+function rowHTML(p,i,x){return `<div class="row"><span>${i+1}</span>
+  <select id="k-${p}-${i}" aria-label="Tipo de acción ${i+1}"><option value="hacer"${x.k==='hacer'?' selected':''}>Hacer</option><option value="comprar"${x.k==='comprar'?' selected':''}>Comprar</option></select>
+  <input id="t-${p}-${i}" maxlength="140" value="${esc(x.t)}" placeholder="${esc(i%2?'Ej. comprar chocolate caliente':'Ej. ver una peli navideña juntos')}" aria-label="Acción ${i+1}"></div>`}
+
+function renderLists(){
+  $('#lists').innerHTML=P.map(p=>{
+    const l=st.lists[p],c=filled(p);
+    const head=`<div class="who"><label for="n-${p}">Nombre</label><input id="n-${p}" maxlength="30" value="${esc(l.name)}" placeholder="${FALLBACK[p]}" ${editing[p]?'':'disabled'}></div>`;
+    if(!editing[p]){
+      return `<div class="card"><h2>Lista de ${esc(nameOf(p))}</h2>
+      <div class="sealed"><div class="gift" aria-hidden="true"></div>
+      <p style="margin:0;font-weight:700">${c===12?'12 acciones guardadas y cerradas.':c?`${c} de 12 acciones guardadas.`:'Todavía no hay acciones.'}</p>
+      <button class="ghost" data-edit="${p}">${c?'Abrir y editar mi lista':'Escribir mi lista'}</button></div></div>`}
+    return `<div class="card"><h2>Lista de ${esc(nameOf(p))}</h2>${head}
+      <p class="count">Escribe 12 cosas para hacer o comprar juntos.</p>
+      ${l.items.map((x,i)=>rowHTML(p,i,x)).join('')}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="cta" data-save="${p}">Guardar y cerrar</button><button class="ghost" data-cancel="${p}">Cancelar</button></div></div>`;
+  }).join('');
+  const a=filled('a'),b=filled('b');
+  armed=!!(st.cal&&st.cal.days);
+  $('#arm').disabled=armed||a<12||b<12;
+  $('#arm').hidden=armed;$('#reset').hidden=!armed;
+  $('#armInfo').textContent=armed?'El calendario ya está armado. Si cambian sus listas, pueden volver a mezclar (se reinician las puertas abiertas).':`${nameOf('a')}: ${a}/12 · ${nameOf('b')}: ${b}/12`;
+}
+
+function render(){renderCal();renderLists();
+  $('#v-cal').hidden=tab!=='cal';$('#v-list').hidden=tab!=='list';
+  $('#tab-cal').setAttribute('aria-selected',tab==='cal');$('#tab-list').setAttribute('aria-selected',tab==='list');}
+
+function collect(p){const l=st.lists[p];l.name=$('#n-'+p).value.trim();l.items=l.items.map((x,i)=>({t:$('#t-'+p+'-'+i).value.trim(),k:$('#k-'+p+'-'+i).value}))}
+
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function arm(){
+  const A=sh(st.lists.a.items).map(x=>({...x,p:'a'})),B=sh(st.lists.b.items).map(x=>({...x,p:'b'}));
+  const first=Math.random()<.5,days=[];
+  for(let i=0;i<12;i++){days.push(first?A[i]:B[i],first?B[i]:A[i])}
+  st.cal={year:new Date().getFullYear(),days,opened:{},done:{}};
+  writeCal();tab='cal';render();toast('¡Calendario armado! Ya pueden abrir las puertas que tocan.');
+}
+
+function showDay(n){
+  const d=st.cal.days[n-1],done=!!(st.cal.done||{})[n];
+  $('#modal').innerHTML=`<p class="day">${n} de diciembre</p>
+   <span class="kind ${d.k==='comprar'?'buy':''}">${esc(KIND[d.k]||'')}</span>
+   <p class="txt">${esc(d.t)}</p><p class="by">Idea de ${esc(nameOf(d.p))}</p>
+   <div class="acts"><button class="cta" id="mDone">${done?'Marcar como pendiente':'¡Lo hicimos!'}</button><button class="ghost" id="mClose" style="color:var(--dark);border-color:#cdd6d1">Cerrar</button></div>`;
+  $('#ov').classList.add('on');$('#mClose').focus();
+  $('#mClose').onclick=closeModal;
+  $('#mDone').onclick=()=>{const c=clone(st.cal);c.done=c.done||{};if(c.done[n])delete c.done[n];else c.done[n]=Date.now();st.cal=c;writeCal();closeModal();render()};
+}
+function confirmBox(msg,ok){
+  $('#modal').innerHTML=`<p class="txt">${esc(msg)}</p><div class="acts"><button class="cta" id="cOk">Sí, volver a mezclar</button><button class="ghost" id="mClose" style="color:var(--dark);border-color:#cdd6d1">Cancelar</button></div>`;
+  $('#ov').classList.add('on');$('#mClose').onclick=closeModal;$('#cOk').onclick=()=>{closeModal();ok()};
+}
+function closeModal(){$('#ov').classList.remove('on')}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
+  if((st.cal.opened||{})[n]){showDay(n);return}
+  if(!avail(n)){toast(`Paciencia: esta puerta se abre el ${n} de diciembre.`);return}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.classList.add('opening');
+  setTimeout(()=>{const c=clone(st.cal);c.opened=c.opened||{};c.opened[n]=Date.now();st.cal=c;writeCal();render();showDay(n)},reduce?0:750);
+});
+$('#lists').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.edit){editing[t.dataset.edit]=true;renderLists()}
+  else if(t.dataset.cancel){editing[t.dataset.cancel]=false;renderLists()}
+  else if(t.dataset.save){const p=t.dataset.save;collect(p);editing[p]=false;writeList(p);renderLists();toast(filled(p)===12?'Lista guardada y cerrada.':`Guardado: ${filled(p)} de 12.`)}
+});
+$('#lists').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('n-')){const p=e.target.id.slice(2);const h=e.target.closest('.card').querySelector('h2');h.textContent='Lista de '+(e.target.value.trim()||FALLBACK[p])}});
+$('#arm').onclick=arm;
+$('#reset').onclick=()=>confirmBox('¿Mezclar de nuevo? Las puertas se cerrarán y el orden cambiará.',arm);
+$('#tab-cal').onclick=()=>{tab='cal';render()};
+$('#tab-list').onclick=()=>{tab='list';render()};
+$('#goLists').onclick=()=>{tab='list';render()};
+
+// Cada calendario tiene su propio código en el enlace (#código)
+let cid=(location.hash||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'');
+if(cid.length<12){const a=new Uint8Array(12);crypto.getRandomValues(a);cid=Array.from(a,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');history.replaceState(null,'','#'+cid)}
+LSKEY=LS+'-'+cid;
+const shareUrl=location.href.split('#')[0]+'#'+cid;
+$('#shareUrl').textContent=shareUrl;
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl);toast('Enlace copiado. Envíaselo a tu esposa.')}catch(e){toast('Copia el enlace manualmente.')}};
+
+loadLocal();
+if(!st.cal)tab='list';
+render();
+setInterval(()=>renderCal(),60000);
+
+const setStatus=m=>{$('#status').textContent=m};
+(async()=>{
+  if(!FIREBASE_CONFIG.projectId){setStatus('Falta configurar Firebase: por ahora se guarda solo en este navegador.');return}
+  let fs;
+  try{
+    const V='10.12.2';
+    const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const fb=app.initializeApp(FIREBASE_CONFIG);
+    const store=fs.getFirestore(fb);
+    const ref=fs.doc(store,'adviento',cid);
+    await fs.setDoc(ref,{creado:Date.now()},{merge:true});
+    db={fs,ref};
+  }catch(e){console.error(e);setStatus('No se pudo conectar con Firebase; se guarda solo en este navegador.');return}
+  let first=true;
+  const timer=setTimeout(()=>setStatus('Conexión lenta; se muestra lo guardado en este navegador.'),10000);
+  fs.onSnapshot(db.ref,s=>{
+    clearTimeout(timer);setStatus('Guardado en línea y compartido entre los dos.');
+    const d=s.exists()?s.data():{};
+    const L=d.lists||{};
+    P.forEach(p=>{if(!editing[p]&&L[p])st.lists[p]=norm(L[p])});
+    st.cal=d.cal?clone(d.cal):null;
+    if(first&&st.cal&&!editing.a&&!editing.b)tab='cal';
+    first=false;saveLocal();render();
+  },e=>{console.error(e);clearTimeout(timer);setStatus('Sin conexión con Firebase; revisa las reglas de Firestore.')});
+})();
+}
+</script>
+</body>
+</html>

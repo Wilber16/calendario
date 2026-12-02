@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo quien tenga el enlace (con su código de 12+ caracteres) puede ver y editar ese calendario.
+    // Nadie puede listar todos los calendarios ni borrarlos.
+    match /adviento/{cid} {
+      allow get: if cid.size() >= 12;
+      allow create, update: if cid.size() >= 12
+        && request.resource.data.keys().hasOnly(['creado', 'lists', 'cal']);
+      allow list, delete: if false;
+    }
+  }
+}
