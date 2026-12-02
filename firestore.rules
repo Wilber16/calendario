@@ -1,13 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Solo quien tenga el enlace (con su código de 12+ caracteres) puede ver y editar ese calendario.
-    // Nadie puede listar todos los calendarios ni borrarlos.
+    // Calendario: solo quien tenga el enlace (código de 12+ caracteres)
     match /adviento/{cid} {
       allow get: if cid.size() >= 12;
       allow create, update: if cid.size() >= 12
-        && request.resource.data.keys().hasOnly(['creado', 'lists', 'cal']);
+        && request.resource.data.keys().hasOnly(['creado', 'year', 'asig', 'personas', 'opened', 'done']);
       allow list, delete: if false;
+
+      // Lista privada de cada persona: solo se lee con su código personal
+      match /listas/{secret} {
+        allow get: if secret.size() >= 16;
+        allow create, update: if secret.size() >= 16
+          && request.resource.data.keys().hasOnly(['p', 'name', 'items']);
+        allow list, delete: if false;
+      }
+
+      // Cada puerta: nadie puede leerla antes de su fecha (lo controla el servidor)
+      match /dias/{n} {
+        allow get: if request.time >= resource.data.abre;
+        allow create, update: if cid.size() >= 12
+          && request.resource.data.keys().hasOnly(['abre', 't', 'k', 'p']);
+        allow list, delete: if false;
+      }
     }
   }
 }

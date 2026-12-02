@@ -4,135 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestro adviento</title>
+<meta name="theme-color" content="#06201a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, cálido y festivo para una pareja
-   IDEA un calendario de adviento de cartón impreso con 24 puertitas numeradas
-   PICTURE la cuadrícula de 24 puertas, que se abren con un giro y muestran la acción del día
-   COLOUR verde pino de fondo, puertas en blanco, rojo y dorado; dorado marca "hoy"
-   TYPE DM Serif Display para números y títulos + Nunito Sans
-   LAYOUT título modesto y pestañas arriba, cuadrícula 6×4; 4 columnas a 720px, 3 en el teléfono */
-:root{color-scheme:dark;--bg:#0f3b2e;--bg2:#0b2e23;--ink:#ffffff;--soft:#cfe3d8;--red:#d7263d;--gold:#f2c14e;--paper:#ffffff;--pink:#ffe3e6;--dark:#17231e}
-:root[data-theme=light]{--bg:#0f3b2e}
-:root[data-theme=dark]{--bg:#0a2a20;--bg2:#071f18}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a2a20;--bg2:#071f18}}
+/* VOICE everyday y festivo, para una pareja
+   IDEA una caja de calendario de adviento de cartón, con 24 puertitas ilustradas
+   PICTURE escena nocturna con pinos, luna, guirnalda y nieve; debajo la caja roja con las puertas
+   COLOUR noche verde pino, caja roja, puertas en blanco, dorado, rosa, verde y vino
+   TYPE Mountains of Christmas para el título, DM Serif Display para números, Nunito Sans para texto
+   LAYOUT escena de ancho completo con el título; barra de pestañas; caja 6×4, 4 columnas a 720px y 3 en el teléfono */
+:root{color-scheme:dark;--night:#0b2c23;--night2:#071d17;--red:#c21f3a;--red2:#8f1428;--gold:#f4c542;--pink:#ffe3e8;--pine:#1d6b4f;--ink:#fff;--soft:#cfe3d8;--dark:#1a2420;--mut:#5d6b65;--line:#d6dfda}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
-h1{font:400 clamp(32px,5vw,50px)/1.05 "DM Serif Display",Georgia,serif;margin:0;letter-spacing:-.01em}
-.sub{margin:6px 0 0;color:var(--soft)}
-.tabs{display:flex;gap:6px;background:var(--bg2);padding:5px;border-radius:999px}
-.tabs button{font:800 15px "Nunito Sans",sans-serif;border:0;background:transparent;color:var(--soft);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
-.tabs button[aria-selected=true]{background:var(--paper);color:var(--dark)}
+body{background:var(--night);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.hero{position:relative;height:clamp(210px,27vw,330px);overflow:hidden;background:#06201a}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;left:max(4vw,16px);top:clamp(16px,3vw,36px);margin:0;font:700 clamp(40px,6.4vw,72px)/1 "Mountains of Christmas",Georgia,serif;text-shadow:0 3px 0 rgb(0 0 0/.35);z-index:2}
+.hero p{position:absolute;left:max(4vw,16px);top:calc(clamp(16px,3vw,36px) + clamp(46px,7vw,80px));margin:0;color:var(--soft);font-weight:600;font-size:15px;z-index:2;max-width:46%}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+#snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(20px,360px,0)}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px max(4vw,16px);background:var(--night2);position:sticky;top:0;z-index:5}
+.tabs{display:flex;gap:6px;background:rgb(255 255 255/.08);padding:5px;border-radius:999px}
+.tabs button{font:800 15px "Nunito Sans",sans-serif;border:0;background:transparent;color:var(--soft);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--dark)}
+.status{font-size:13px;color:var(--soft)}
+.status b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px}
+.status.ok b{background:#57d08b}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.status{font-size:13px;color:var(--soft);margin-top:4px}
-.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--soft)}
-.share code{overflow-wrap:anywhere;color:var(--ink)}
-.share .ghost{padding:6px 12px;min-height:36px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;perspective:1200px}
-.door{position:relative;aspect-ratio:1/1.08;border:0;padding:0;border-radius:14px;cursor:pointer;background:var(--bg2);font:inherit;color:var(--dark);text-align:left}
-.lid{position:absolute;inset:0;border-radius:14px;display:flex;align-items:flex-start;justify-content:flex-start;padding:10px 12px;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .25s .55s;box-shadow:inset 0 -6px 0 rgb(0 0 0/.08),0 2px 0 rgb(0 0 0/.25);backface-visibility:hidden}
-.lid b{font:400 clamp(30px,4.4vw,52px)/1 "DM Serif Display",Georgia,serif}
-.lid i{position:absolute;right:12px;top:50%;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35}
-.c0 .lid{background:var(--paper);color:var(--red)}
-.c1 .lid{background:var(--red);color:#fff}
-.c2 .lid{background:var(--gold);color:var(--dark)}
-.c3 .lid{background:var(--pink);color:var(--red)}
-.door.today .lid{outline:4px solid var(--gold);outline-offset:3px}
-.door.locked .lid{filter:saturate(.75)}
-.door.locked:hover .lid{transform:rotateY(-6deg)}
-.door.opening .lid{transform:rotateY(-108deg);opacity:0}
+main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.demo{background:var(--gold);color:var(--dark);border-radius:14px;padding:12px 16px;font-weight:700;margin-bottom:16px}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:14px;color:var(--soft);font-size:15px}
+.meter{flex:1 1 200px;height:10px;border-radius:99px;background:rgb(255 255 255/.12);overflow:hidden}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffdf7e);border-radius:99px}
+.box{background:var(--red);border-radius:24px;padding:clamp(12px,2vw,22px);box-shadow:inset 0 0 0 6px var(--red2),0 18px 40px rgb(0 0 0/.35)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);perspective:1200px}
+.door{position:relative;aspect-ratio:1/1.12;border:0;padding:0;border-radius:14px;cursor:pointer;background:var(--red2);font:inherit;color:var(--dark);text-align:left}
+.lid{position:absolute;inset:0;border-radius:14px;padding:8px 10px;transform-origin:left center;transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity .25s .55s;box-shadow:inset 0 -5px 0 rgb(0 0 0/.1),inset 0 0 0 2px rgb(255 255 255/.25);backface-visibility:hidden;overflow:hidden}
+.lid b{font:400 clamp(28px,4.2vw,50px)/1 "DM Serif Display",Georgia,serif;position:relative;z-index:1}
+.lid .ic{position:absolute;right:6%;bottom:6%;width:50%;height:50%;opacity:.9}
+.lid em{position:absolute;left:8px;bottom:8px;font:800 12px "Nunito Sans";font-style:normal;background:var(--dark);color:#fff;border-radius:99px;padding:2px 8px;z-index:1}
+.lid::after{content:"";position:absolute;right:5px;top:50%;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35}
+.c0 .lid{background:#fff;color:var(--red)}
+.c1 .lid{background:var(--gold);color:#6b3d00}
+.c2 .lid{background:var(--pink);color:var(--red2)}
+.c3 .lid{background:var(--pine);color:#fff}
+.c4 .lid{background:var(--red2);color:#ffd9df}
+.door.today .lid{box-shadow:0 0 0 4px var(--gold),0 0 26px 6px rgb(244 197 66/.6)}
+.door.locked .lid{filter:saturate(.7) brightness(.92)}
+.door.locked:hover .lid,.door.waiting:hover .lid{transform:rotateY(-7deg)}
+.door.waiting .lid{filter:saturate(.6)}
+.door.opening .lid{transform:rotateY(-110deg);opacity:0}
 .door.opened .lid{display:none}
-.in{position:absolute;inset:0;border-radius:14px;background:var(--paper);padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow:hidden;border:2px dashed #d9cfc2}
-.in .n{font:400 22px/1 "DM Serif Display",serif;color:var(--red)}
-.in .t{font-size:14px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.in .k{margin-top:auto;font-size:13px;font-weight:800;color:#5a6b63}
-.door.done .in{background:#e7f4ec;border-color:#9cc9ad}
-.door.done .in .k::after{content:" · hecho";color:#1d7a46}
-.empty{background:var(--bg2);border-radius:18px;padding:28px;text-align:center}
-.empty h2,.lists h2{font:400 28px/1.1 "DM Serif Display",serif;margin:0 0 8px}
-.cta{font:800 16px "Nunito Sans",sans-serif;background:var(--gold);color:var(--dark);border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer}
-.cta:disabled{opacity:.45;cursor:not-allowed}
-.ghost{font:700 15px "Nunito Sans",sans-serif;background:transparent;color:var(--ink);border:2px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
-.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:var(--paper);color:var(--dark);border-radius:18px;padding:20px}
-.card .ghost{color:var(--dark);border-color:#cdd6d1}
-.who{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-.who label{font-weight:800;white-space:nowrap}
-input,select{font:16px "Nunito Sans",sans-serif;border:2px solid #cdd6d1;border-radius:10px;padding:9px 10px;min-height:44px;background:#fff;color:var(--dark);width:100%}
-.row{display:grid;grid-template-columns:28px 118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.in{position:absolute;inset:0;border-radius:14px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:3px;overflow:hidden;box-shadow:inset 0 0 0 3px #f3d6dc}
+.in .n{font:400 20px/1 "DM Serif Display",serif;color:var(--red)}
+.in .t{font-size:13px;line-height:1.28;font-weight:700;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:0 1 auto;min-height:0}
+.in .k{margin-top:auto;font-size:12px;font-weight:800;color:var(--mut);flex:none;white-space:nowrap}
+.door.done .in{background:#e6f5ec;box-shadow:inset 0 0 0 3px #9fd0b2}
+.door.done .in::after{content:"✓";position:absolute;right:8px;top:6px;width:24px;height:24px;border-radius:50%;background:#1d7a46;color:#fff;font:800 14px/24px "Nunito Sans";text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#fff;color:var(--dark);border-radius:20px;padding:22px}
+.card h2{font:400 28px/1.1 "DM Serif Display",serif;margin:0 0 6px}
+.card p{margin:0 0 12px}
+.hint{color:var(--mut);font-size:14px}
+input,select{font:16px "Nunito Sans",sans-serif;border:2px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;background:#fff;color:var(--dark);width:100%}
+.row{display:grid;grid-template-columns:26px 112px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
 .row span{font:400 20px "DM Serif Display",serif;color:var(--red);text-align:right}
-.count{font-size:14px;color:#5a6b63;margin:4px 0 12px}
-.sealed{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:26px 0 8px}
-.gift{width:100%;height:120px;border-radius:14px;background:linear-gradient(90deg,transparent 46%,var(--gold) 46% 54%,transparent 54%),linear-gradient(transparent 40%,var(--gold) 40% 52%,transparent 52%),var(--red)}
-.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;background:var(--bg2);border-radius:18px;padding:16px 20px}
-.foot p{margin:0;color:var(--soft)}
-.note{font-size:13px;color:var(--soft);margin-top:18px}
-.ov{position:fixed;inset:0;background:rgb(4 20 14/.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.cta{font:800 16px "Nunito Sans",sans-serif;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer}
+.cta.gold{background:var(--gold);color:var(--dark)}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.ghost{font:700 15px "Nunito Sans",sans-serif;background:transparent;color:var(--dark);border:2px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gift{position:relative;width:min(140px,45%);aspect-ratio:1.3;margin:44px 0 18px 10px;border-radius:12px;background:linear-gradient(90deg,transparent 45%,var(--gold) 45% 55%,transparent 55%),var(--red)}
+.gift::before{content:"";position:absolute;left:-6%;right:-6%;top:-14%;height:28%;border-radius:8px;background:linear-gradient(90deg,transparent 45%,var(--gold) 45% 55%,transparent 55%),var(--red2)}
+.gift::after{content:"";position:absolute;left:50%;top:-34%;width:44%;height:26%;transform:translateX(-50%);border:6px solid var(--gold);border-radius:50% 50% 0 0/100% 100% 0 0;border-bottom:0}
+.gift.empty{background:repeating-linear-gradient(45deg,#eef2f0 0 10px,#e4eae7 10px 20px)}
+.gift.empty::before{background:#dfe6e2}.gift.empty::after{border-color:#cfd8d3}
+.pill{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:4px 12px;background:#e6f5ec;color:#1d7a46}
+.pill.wait{background:#fff1c9;color:#7a5600}
+.code{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f2f5f3;border-radius:12px;padding:10px 12px;margin-top:10px}
+.code code{font:700 16px ui-monospace,monospace;overflow-wrap:anywhere;flex:1 1 180px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700}
+.ov{position:fixed;inset:0;background:rgb(4 20 14/.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .ov.on{display:flex}
-.modal{background:var(--paper);color:var(--dark);border-radius:20px;max-width:440px;width:100%;padding:26px;border-top:12px solid var(--red)}
-.modal .day{font:400 52px/1 "DM Serif Display",serif;color:var(--red);margin:0}
-.modal .kind{display:inline-block;margin:10px 0 6px;font-weight:800;font-size:14px;background:var(--pink);color:var(--red);border-radius:999px;padding:4px 12px}
-.modal .kind.buy{background:#fff1c9;color:#7a5600}
-.modal p.txt{font-size:20px;line-height:1.35;font-weight:600;margin:6px 0 10px}
-.modal .by{font-size:14px;color:#5a6b63;margin:0 0 18px}
-.modal .acts{display:flex;flex-wrap:wrap;gap:10px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--paper);color:var(--dark);padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgb(0 0 0/.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:calc(100% - 32px)}
+.modal{background:#fff;color:var(--dark);border-radius:22px;max-width:440px;width:100%;overflow:hidden}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px}
+.mtop .day{font:400 46px/1 "DM Serif Display",serif;margin:0}
+.mtop small{display:block;font:700 14px "Nunito Sans"}
+.mtop svg{width:72px;height:72px;flex:none}
+.mbody{padding:18px 22px 22px}
+.kind{display:inline-block;font-weight:800;font-size:14px;background:var(--pink);color:var(--red);border-radius:999px;padding:4px 12px}
+.kind.buy{background:#fff1c9;color:#7a5600}
+.txt{font-size:21px;line-height:1.35;font-weight:700;margin:10px 0 6px}
+.by{font-size:14px;color:var(--mut);margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:var(--dark);padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgb(0 0 0/.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){.lists{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.row{grid-template-columns:22px 100px minmax(0,1fr)}.in .t{font-size:13px;-webkit-line-clamp:3}}
-@media(prefers-reduced-motion:reduce){.lid{transition:none}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.hero p{max-width:60%}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:20px 98px minmax(0,1fr)}.hero p{display:none}.in .t{-webkit-line-clamp:3;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.lid{transition:none}}
 </style>
 </head>
 <body>
-<div class="band"><div class="wrap">
-  <header>
-    <div>
-      <h1>Nuestro adviento</h1>
-      <p class="sub">24 puertas, 12 ideas de cada uno. Una por día hasta Navidad.</p>
-      <div class="status" id="status">Conectando…</div>
-      <div class="share"><span>Enlace de este calendario:</span> <code id="shareUrl"></code> <button class="ghost" id="copy">Copiar enlace</button></div>
-    </div>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tab-cal" aria-selected="true">Calendario</button>
-      <button role="tab" id="tab-list" aria-selected="false">Nuestras listas</button>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tree" viewBox="0 0 40 40"><path fill="currentColor" d="M20 3l7 10h-4l7 10h-4l8 11H6l8-11h-4l7-10h-4z"/><rect x="17" y="34" width="6" height="5" fill="currentColor" opacity=".7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 40 40"><path fill="currentColor" d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 40 40"><g fill="currentColor"><rect x="5" y="15" width="30" height="7" rx="2"/><rect x="7" y="22" width="26" height="15" rx="2" opacity=".75"/><path d="M20 15c-3-7-11-9-11-4 0 3 5 4 11 4zm0 0c3-7 11-9 11-4 0 3-5 4-11 4z"/></g><rect x="18" y="15" width="4" height="22" fill="#fff" opacity=".55"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 40 40"><path fill="currentColor" d="M20 5c-7 0-11 6-11 13v7l-4 5h30l-4-5v-7c0-7-4-13-11-13z"/><circle cx="20" cy="33" r="4" fill="currentColor" opacity=".75"/></symbol>
+  <symbol id="i-orn" viewBox="0 0 40 40"><rect x="16" y="4" width="8" height="6" rx="1" fill="currentColor" opacity=".75"/><circle cx="20" cy="24" r="14" fill="currentColor"/><path d="M8 21c8 4 16 4 24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".55"/></symbol>
+  <symbol id="i-flake" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M20 4v32M6 12l28 16M6 28l28-16"/><path d="M15 6l5 4 5-4M15 34l5-4 5 4"/></g></symbol>
+  <symbol id="i-cane" viewBox="0 0 40 40"><path d="M14 37V14a7 7 0 0114 0v3" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M11 30h6M11 22h6M17 9l4 4M24 9l2 4" stroke="#fff" stroke-width="2.5" opacity=".6"/></symbol>
+  <symbol id="i-sock" viewBox="0 0 40 40"><path fill="currentColor" d="M13 4h14v18l-8 12c-3 4-10 2-10-4 0-2 1-3 2-4l2-4z"/><rect x="12" y="4" width="16" height="7" rx="2" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="pine" viewBox="0 0 60 100"><rect x="26" y="84" width="8" height="16" fill="#3a2418"/><path d="M30 0l20 34H10z M30 18l24 40H6z M30 38l30 48H0z"/><path d="M30 0l20 34h-8z M30 18l24 40h-9z M30 38l30 48H48z" fill="#fff" opacity=".14"/></symbol>
+</svg>
 
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05190f"/><stop offset="1" stop-color="#14523f"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="300" fill="url(#sky)"/>
+    <g id="stars" fill="#fff"></g>
+    <circle cx="1060" cy="68" r="90" fill="url(#glow)"/>
+    <circle cx="1060" cy="68" r="30" fill="#fff6d8"/>
+    <circle cx="1048" cy="60" r="6" fill="#efe2b8"/><circle cx="1070" cy="80" r="4" fill="#efe2b8"/>
+    <path d="M0 214Q220 168 450 206T880 186T1200 200V300H0Z" fill="#0f4434"/>
+    <g id="backTrees" fill="#0b3629"></g>
+    <path d="M0 238Q260 214 560 236T1200 226V300H0Z" fill="#cfe6dc"/>
+    <g id="frontTrees" fill="#1f7353"></g>
+    <path d="M0 266Q300 240 620 262T1200 252V300H0Z" fill="#f5fbf8"/>
+    <path id="wire" fill="none" stroke="#082018" stroke-width="2"/>
+    <g id="bulbs"></g>
+  </svg>
+  <div id="snow"></div>
+  <h1>Nuestro adviento</h1>
+  <p>Cada uno esconde 12 sorpresas. Una puerta por día hasta Navidad.</p>
+</header>
+
+<div class="bar">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-cal" aria-selected="true">Calendario</button>
+    <button role="tab" id="tab-me" aria-selected="false">Mi lista</button>
+  </div>
+  <div class="status" id="status"><b></b>Conectando…</div>
+</div>
+
+<main>
+  <div class="demo" id="demoBar" hidden>Ejemplo con listas de muestra, como si hoy fuera 9 de diciembre. Así se verá su calendario cuando estén las 24 acciones.</div>
   <section id="v-cal">
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="noCal" hidden>
-      <h2>El calendario aún no está armado</h2>
-      <p>Cada uno escribe sus 12 acciones (algo para hacer o para comprar). Cuando estén las 24, las mezclamos en las puertas.</p>
-      <button class="cta" id="goLists">Escribir nuestras listas</button>
-    </div>
+    <div class="prog"><span id="progTxt"></span><div class="meter"><span id="meter" style="width:0"></span></div></div>
+    <div class="box"><div class="grid" id="grid"></div></div>
+    <div class="legend" id="legend"></div>
   </section>
-
-  <section id="v-list" hidden>
-    <div class="lists" id="lists"></div>
-    <div class="foot">
-      <p id="armInfo"></p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="ghost" id="reset" hidden>Volver a mezclar</button>
-        <button class="cta" id="arm">Mezclar y armar el calendario</button>
-      </div>
-    </div>
-    <p class="note">Las listas se guardan cerradas para que lo del otro sea sorpresa. Las puertas se abren el día que les toca (1 al 24 de diciembre).</p>
+  <section id="v-me" hidden>
+    <div class="cols"><div id="mine"></div><div id="theirs"></div></div>
   </section>
-</div></div>
+</main>
 
 <div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ====== PEGA AQUÍ LA CONFIGURACIÓN DE TU PROYECTO FIREBASE ======
-   Firebase console > Configuración del proyecto > Tus apps > Web (</>) */
+/* ====== CONFIGURACIÓN DE FIREBASE ====== */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyANY0YM-J3w0EhmkB1xm9qREsXKm-3KbyM",
   authDomain: "calendario-f8f72.firebaseapp.com",
@@ -141,170 +180,250 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "166011141135",
   appId: "1:166011141135:web:2f58a073ed67a14767b77a"
 };
-/* ================================================================ */
+/* ======================================= */
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clone=o=>JSON.parse(JSON.stringify(o));
-const P=['a','b'], FALLBACK={a:'Esposo',b:'Esposa'}, KIND={hacer:'Para hacer',comprar:'Para comprar'};
-const blank=()=>({name:'',items:Array.from({length:12},()=>({t:'',k:'hacer'}))});
-const st={lists:{a:blank(),b:blank()},cal:null};
-const editing={a:false,b:false};
-let db=null, tab='cal', armed=false;
-const LS='nuestro-adviento-v1';let LSKEY=LS;
+const KIND={hacer:'Para hacer',comprar:'Para comprar'};
+const ICONS=['tree','star','gift','bell','orn','flake','cane','sock'];
+const COLORS=[['#fff','#c21f3a'],['#f4c542','#6b3d00'],['#ffe3e8','#8f1428'],['#1d6b4f','#fff'],['#8f1428','#ffd9df']];
+const ALPH='abcdefghijkmnpqrstuvwxyz23456789';
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>ALPH[x%32]).join('')};
+const rint=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const blank=()=>Array.from({length:12},()=>({t:'',k:'hacer'}));
+const norm=items=>{const b=blank();(items||[]).slice(0,12).forEach((x,i)=>{b[i]={t:String(x&&x.t||'').slice(0,140),k:x&&x.k==='comprar'?'comprar':'hacer'}});return b};
+const filled=items=>(items||[]).filter(x=>x&&x.t&&x.t.trim()).length;
+const colorOf=n=>(n*3)%5, iconOf=n=>ICONS[(n*5)%8];
 
-function nameOf(p){return (st.lists[p]&&st.lists[p].name||'').trim()||FALLBACK[p]}
-function filled(p){return (st.lists[p].items||[]).filter(x=>x&&String(x.t||'').trim()).length}
-function norm(l){const b=blank();if(!l)return b;b.name=String(l.name||'');(l.items||[]).slice(0,12).forEach((x,i)=>{b.items[i]={t:String(x&&x.t||''),k:x&&x.k==='comprar'?'comprar':'hacer'}});return b}
+/* ---------- escena: estrellas, árboles, guirnalda, nieve ---------- */
+{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ $('#stars').innerHTML=Array.from({length:70},()=>`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*170).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`).join('');
+ const tree=(x,y,h)=>`<use href="#pine" x="${x}" y="${y-h}" width="${h*.6}" height="${h}"/>`;
+ $('#backTrees').innerHTML=[[520,214,70],[600,206,90],[690,202,64],[760,196,96],[850,190,74],[930,192,88],[1010,196,66],[1100,198,92],[60,212,60],[140,206,78]].map(a=>tree(...a)).join('');
+ $('#frontTrees').innerHTML=[[640,250,130],[740,246,104],[880,244,150],[1000,244,116],[1120,240,138],[560,252,84]].map(a=>tree(...a)).join('');
+ const pts=[];for(let x=-20;x<=1220;x+=10)pts.push([x,276+Math.sin(x/95)*9]);
+ $('#wire').setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L'));
+ const bc=['#ff4d6d','#f4c542','#7fe0a8','#ffe3e8','#6fb7ff'];
+ $('#bulbs').innerHTML=pts.filter((_,i)=>i%5===2).map((p,i)=>`<ellipse cx="${p[0]}" cy="${p[1]+7}" rx="4.5" ry="6.5" fill="${bc[i%5]}"/><rect x="${p[0]-2.5}" y="${p[1]-1}" width="5" height="4" fill="#082018"/>`).join('');
+ $('#snow').innerHTML=Array.from({length:38},()=>{const z=r()*3+2;return `<i style="left:${(r()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${(r()*7+7).toFixed(1)}s;animation-delay:-${(r()*14).toFixed(1)}s"></i>`}).join('');}
 
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LSKEY)||'null');if(j){st.lists.a=norm(j.lists&&j.lists.a);st.lists.b=norm(j.lists&&j.lists.b);st.cal=j.cal||null}}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(st))}catch(e){}}
-const chains={};
-function queue(path,fn){chains[path]=(chains[path]||Promise.resolve()).then(fn).catch(e=>{console.error(e);toast('No se pudo guardar, revisa tu conexión')});return chains[path]}
-function writeList(p){saveLocal();if(db){const data=clone(st.lists[p]);return queue('doc',()=>db.fs.updateDoc(db.ref,{['lists.'+p]:data}))}}
-function writeCal(){saveLocal();if(db){const data=st.cal?clone(st.cal):null;return queue('doc',()=>db.fs.updateDoc(db.ref,{cal:data}))}}
+/* ---------- estado ---------- */
+let cid=(location.hash||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'');
+const DEMO=cid==='demo';
+if(!DEMO&&cid.length<12){cid=rnd(14);history.replaceState(null,'','#'+cid)}
+const meKey='adv-yo-'+cid;
+let me=null;try{me=JSON.parse(localStorage.getItem(meKey)||'null')}catch(e){}
+let main=null,myList=null,editing=false,tab='cal',fs=null,store=null,mref=null,nowFn=()=>Date.now();
+const days={},loading={};
 
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+const openAt=n=>Date.UTC(main.year,11,n,5); // 00:00 en Lima
+const avail=n=>!!main&&nowFn()>=openAt(n);
+const todayN=()=>{if(!main)return 0;const d=new Date(nowFn()-5*3600e3);return d.getUTCFullYear()===main.year&&d.getUTCMonth()===11?d.getUTCDate():0};
+const per=p=>(main&&main.personas&&main.personas[p])||null;
+const pname=p=>(per(p)&&per(p).name)||(p==='a'?'Persona 1':'Persona 2');
+const ready=p=>!!(per(p)&&per(p).listo);
+const other=p=>p==='a'?'b':'a';
+function saveMe(){try{localStorage.setItem(meKey,JSON.stringify(me))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
+function setStatus(m,ok){$('#status').innerHTML='<b></b>'+esc(m);$('#status').classList.toggle('ok',!!ok)}
+const icon=(n,cls)=>`<svg class="${cls||'ic'}" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg>`;
 
-function avail(n){
-  if(!st.cal)return false;
-  const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,cy=st.cal.year||y;
-  if(y>cy)return true; if(y<cy||m<12)return false; return d.getDate()>=n;
-}
-function isToday(n){const d=new Date();return d.getMonth()===11&&d.getDate()===n&&d.getFullYear()===(st.cal&&st.cal.year)}
-
+/* ---------- calendario ---------- */
 function renderCal(){
-  const has=st.cal&&Array.isArray(st.cal.days)&&st.cal.days.length===24;
-  $('#grid').hidden=!has;$('#noCal').hidden=!!has;
-  if(!has){$('#grid').innerHTML='';return}
-  const op=st.cal.opened||{},dn=st.cal.done||{};
-  $('#grid').innerHTML=st.cal.days.map((d,i)=>{
-    const n=i+1,o=!!op[n],cls=['door','c'+(n*7%4)];
-    if(o)cls.push('opened');else if(!avail(n))cls.push('locked');
-    if(isToday(n))cls.push('today');if(dn[n])cls.push('done');
-    const lbl=o?`Día ${n}: ${d.t}`:(avail(n)?`Abrir la puerta ${n}`:`Puerta ${n}, se abre el ${n} de diciembre`);
+  if(!main){$('#grid').innerHTML='';return}
+  const tn=todayN(),op=main.opened||{},dn=main.done||{};
+  $('#grid').innerHTML=Array.from({length:24},(_,i)=>{
+    const n=i+1,p=main.asig[i],d=days[n],o=!!op[n]&&!!d,cls=['door','c'+colorOf(n)];
+    if(o)cls.push('opened');else if(!avail(n))cls.push('locked');else if(!ready(p))cls.push('waiting');
+    if(n===tn)cls.push('today');if(dn[n])cls.push('done');
+    const lbl=o?`Día ${n}: ${d.t}`:avail(n)?`Abrir la puerta ${n}`:`Puerta ${n}, se abre el ${n} de diciembre`;
     return `<button class="${cls.join(' ')}" data-n="${n}" aria-label="${esc(lbl)}">
       <div class="in"><span class="n">${n}</span>${o?`<span class="t">${esc(d.t)}</span><span class="k">${esc(KIND[d.k]||'')}</span>`:''}</div>
-      <div class="lid"><b>${n}</b><i></i></div></button>`}).join('');
-}
-
-function rowHTML(p,i,x){return `<div class="row"><span>${i+1}</span>
-  <select id="k-${p}-${i}" aria-label="Tipo de acción ${i+1}"><option value="hacer"${x.k==='hacer'?' selected':''}>Hacer</option><option value="comprar"${x.k==='comprar'?' selected':''}>Comprar</option></select>
-  <input id="t-${p}-${i}" maxlength="140" value="${esc(x.t)}" placeholder="${esc(i%2?'Ej. comprar chocolate caliente':'Ej. ver una peli navideña juntos')}" aria-label="Acción ${i+1}"></div>`}
-
-function renderLists(){
-  $('#lists').innerHTML=P.map(p=>{
-    const l=st.lists[p],c=filled(p);
-    const head=`<div class="who"><label for="n-${p}">Nombre</label><input id="n-${p}" maxlength="30" value="${esc(l.name)}" placeholder="${FALLBACK[p]}" ${editing[p]?'':'disabled'}></div>`;
-    if(!editing[p]){
-      return `<div class="card"><h2>Lista de ${esc(nameOf(p))}</h2>
-      <div class="sealed"><div class="gift" aria-hidden="true"></div>
-      <p style="margin:0;font-weight:700">${c===12?'12 acciones guardadas y cerradas.':c?`${c} de 12 acciones guardadas.`:'Todavía no hay acciones.'}</p>
-      <button class="ghost" data-edit="${p}">${c?'Abrir y editar mi lista':'Escribir mi lista'}</button></div></div>`}
-    return `<div class="card"><h2>Lista de ${esc(nameOf(p))}</h2>${head}
-      <p class="count">Escribe 12 cosas para hacer o comprar juntos.</p>
-      ${l.items.map((x,i)=>rowHTML(p,i,x)).join('')}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="cta" data-save="${p}">Guardar y cerrar</button><button class="ghost" data-cancel="${p}">Cancelar</button></div></div>`;
-  }).join('');
-  const a=filled('a'),b=filled('b');
-  armed=!!(st.cal&&st.cal.days);
-  $('#arm').disabled=armed||a<12||b<12;
-  $('#arm').hidden=armed;$('#reset').hidden=!armed;
-  $('#armInfo').textContent=armed?'El calendario ya está armado. Si cambian sus listas, pueden volver a mezclar (se reinician las puertas abiertas).':`${nameOf('a')}: ${a}/12 · ${nameOf('b')}: ${b}/12`;
-}
-
-function render(){renderCal();renderLists();
-  $('#v-cal').hidden=tab!=='cal';$('#v-list').hidden=tab!=='list';
-  $('#tab-cal').setAttribute('aria-selected',tab==='cal');$('#tab-list').setAttribute('aria-selected',tab==='list');}
-
-function collect(p){const l=st.lists[p];l.name=$('#n-'+p).value.trim();l.items=l.items.map((x,i)=>({t:$('#t-'+p+'-'+i).value.trim(),k:$('#k-'+p+'-'+i).value}))}
-
-const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function arm(){
-  const A=sh(st.lists.a.items).map(x=>({...x,p:'a'})),B=sh(st.lists.b.items).map(x=>({...x,p:'b'}));
-  const first=Math.random()<.5,days=[];
-  for(let i=0;i<12;i++){days.push(first?A[i]:B[i],first?B[i]:A[i])}
-  st.cal={year:new Date().getFullYear(),days,opened:{},done:{}};
-  writeCal();tab='cal';render();toast('¡Calendario armado! Ya pueden abrir las puertas que tocan.');
+      <div class="lid"><b>${n}</b>${n===tn&&!o?'<em>Hoy</em>':''}${icon(n)}</div></button>`}).join('');
+  const no=Object.keys(op).length,nd=Object.keys(dn).length;
+  $('#progTxt').textContent=`${no} de 24 puertas abiertas · ${nd} ${nd===1?'hecha':'hechas'}`;
+  $('#meter').style.width=(no/24*100)+'%';
+  const miss=['a','b'].filter(p=>!ready(p));
+  $('#legend').innerHTML=(miss.length?`<span style="--c:#fff1c9">Faltan las listas de ${miss.map(p=>esc(pname(p))).join(' y ')}: sus puertas esperan.</span>`:`<span style="--c:#57d08b">Las dos listas están listas y escondidas en las puertas.</span>`)+`<span style="--c:#f4c542">El borde dorado es la puerta de hoy.</span>`;
 }
 
 function showDay(n){
-  const d=st.cal.days[n-1],done=!!(st.cal.done||{})[n];
-  $('#modal').innerHTML=`<p class="day">${n} de diciembre</p>
-   <span class="kind ${d.k==='comprar'?'buy':''}">${esc(KIND[d.k]||'')}</span>
-   <p class="txt">${esc(d.t)}</p><p class="by">Idea de ${esc(nameOf(d.p))}</p>
-   <div class="acts"><button class="cta" id="mDone">${done?'Marcar como pendiente':'¡Lo hicimos!'}</button><button class="ghost" id="mClose" style="color:var(--dark);border-color:#cdd6d1">Cerrar</button></div>`;
+  const d=days[n],[bg,fg]=COLORS[colorOf(n)],done=!!(main.done||{})[n];
+  $('#modal').innerHTML=`<div class="mtop" style="background:${bg};color:${fg}"><div><p class="day">${n}</p><small>de diciembre</small></div><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg></div>
+   <div class="mbody"><span class="kind ${d.k==='comprar'?'buy':''}">${esc(KIND[d.k]||'')}</span>
+   <p class="txt">${esc(d.t)}</p><p class="by">Sorpresa de ${esc(pname(d.p))}</p>
+   <div class="acts"><button class="cta" id="mDone">${done?'Marcar como pendiente':'¡Lo hicimos!'}</button><button class="ghost" id="mClose">Cerrar</button></div></div>`;
   $('#ov').classList.add('on');$('#mClose').focus();
   $('#mClose').onclick=closeModal;
-  $('#mDone').onclick=()=>{const c=clone(st.cal);c.done=c.done||{};if(c.done[n])delete c.done[n];else c.done[n]=Date.now();st.cal=c;writeCal();closeModal();render()};
-}
-function confirmBox(msg,ok){
-  $('#modal').innerHTML=`<p class="txt">${esc(msg)}</p><div class="acts"><button class="cta" id="cOk">Sí, volver a mezclar</button><button class="ghost" id="mClose" style="color:var(--dark);border-color:#cdd6d1">Cancelar</button></div>`;
-  $('#ov').classList.add('on');$('#mClose').onclick=closeModal;$('#cOk').onclick=()=>{closeModal();ok()};
+  $('#mDone').onclick=()=>{main.done=main.done||{};const v=!main.done[n];if(v)main.done[n]=Date.now();else delete main.done[n];
+    if(fs)fs.updateDoc(mref,{['done.'+n]:v?Date.now():fs.deleteField()}).catch(()=>toast('No se pudo guardar'));
+    closeModal();renderCal();if(v)toast('¡Bien! Uno menos para Navidad.')};
 }
 function closeModal(){$('#ov').classList.remove('on')}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 $('#grid').addEventListener('click',e=>{
-  const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
-  if((st.cal.opened||{})[n]){showDay(n);return}
+  const b=e.target.closest('.door');if(!b||!main)return;const n=+b.dataset.n,p=main.asig[n-1];
+  if((main.opened||{})[n]&&days[n]){showDay(n);return}
   if(!avail(n)){toast(`Paciencia: esta puerta se abre el ${n} de diciembre.`);return}
+  if(!ready(p)){toast(`Esta puerta guarda una sorpresa de ${pname(p)}, que aún no termina su lista.`);return}
+  if(!days[n]){toast('Abriendo…');loadDays();return}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   b.classList.add('opening');
-  setTimeout(()=>{const c=clone(st.cal);c.opened=c.opened||{};c.opened[n]=Date.now();st.cal=c;writeCal();render();showDay(n)},reduce?0:750);
+  setTimeout(()=>{main.opened=main.opened||{};main.opened[n]=Date.now();
+    if(fs)fs.updateDoc(mref,{['opened.'+n]:Date.now()}).catch(()=>{});
+    renderCal();showDay(n)},reduce?0:760);
 });
-$('#lists').addEventListener('click',e=>{
+
+/* ---------- mi lista ---------- */
+function renderMe(){
+  const mine=$('#mine'),theirs=$('#theirs');
+  if(!main){mine.innerHTML='<div class="card"><p>Cargando…</p></div>';theirs.innerHTML='';return}
+  if(!me){
+    const free=['a','b'].filter(p=>!per(p));
+    mine.innerHTML=`<div class="card"><h2>¿Quién eres?</h2>
+      ${free.length?`<p>Tu lista solo la verás tú. Tu pareja solo sabrá cuántas acciones llevas, y cada una aparecerá recién el día de su puerta.</p>
+      <label for="myName" class="hint">Tu nombre</label><input id="myName" maxlength="24" placeholder="Ej. Wilber">
+      <div class="acts"><button class="cta" id="start">Empezar mi lista</button></div>`:
+      `<p>Ya están ${esc(pname('a'))} y ${esc(pname('b'))} en este calendario. Si eres uno de ellos, entra con tu código personal.</p>`}
+      <details ${free.length?'':'open'}><summary>Ya tengo un código personal</summary>
+      <div class="code"><input id="rec" placeholder="Tu código personal" autocomplete="off"><button class="ghost" id="recBtn">Entrar</button></div></details></div>`;
+    theirs.innerHTML=partnerCard(null);return;
+  }
+  const items=myList?myList.items:blank(),n=filled(items),sealed=ready(me.p)&&!editing;
+  if(sealed){
+    mine.innerHTML=`<div class="card"><h2>Mi lista, ${esc(pname(me.p))}</h2><div class="gift"></div>
+      <p><span class="pill">12 de 12 · sellada</span></p>
+      <p class="hint">Tus 12 sorpresas ya están escondidas en las puertas. Tu pareja no puede leerlas antes de su día.</p>
+      <div class="acts"><button class="ghost" id="edit">Ver o editar mi lista</button></div>${codeBox()}</div>`;
+  }else{
+    mine.innerHTML=`<div class="card"><h2>Mi lista</h2>
+      <p class="hint">Escribe 12 cosas para hacer o comprar juntos. Al guardar las 12 se mezclan solas en tus puertas.</p>
+      <label for="myName2" class="hint">Tu nombre</label><input id="myName2" maxlength="24" value="${esc(myList&&myList.name||pname(me.p))}" style="margin-bottom:12px">
+      ${items.map((x,i)=>`<div class="row"><span>${i+1}</span>
+        <select id="k${i}" aria-label="Tipo de la acción ${i+1}"><option value="hacer"${x.k==='hacer'?' selected':''}>Hacer</option><option value="comprar"${x.k==='comprar'?' selected':''}>Comprar</option></select>
+        <input id="t${i}" maxlength="140" value="${esc(x.t)}" placeholder="${i%2?'Ej. comprar chocolate para una chocolatada':'Ej. ver una peli navideña con canchita'}" aria-label="Acción ${i+1}"></div>`).join('')}
+      <div class="acts"><button class="cta" id="save">Guardar mi lista</button>${ready(me.p)?'<button class="ghost" id="cancel">Cancelar</button>':''}</div>
+      <p class="hint" style="margin-top:10px">Llevas ${n} de 12. Puedes guardar a medias y seguir luego.</p>${codeBox()}</div>`;
+  }
+  theirs.innerHTML=partnerCard(other(me.p));
+}
+function partnerCard(p){
+  if(!p)return `<div class="card"><h2>La caja</h2><div class="gift empty"></div><p class="hint">Cuando cada uno termine sus 12 acciones, el calendario se llena solo.</p></div>`;
+  const x=per(p),k=x?x.n||0:0;
+  return `<div class="card"><h2>Lista de ${esc(pname(p))}</h2><div class="gift ${k?'':'empty'}"></div>
+    <p>${ready(p)?'<span class="pill">12 de 12 · sellada</span>':x?`<span class="pill wait">${k} de 12</span>`:'<span class="pill wait">Aún no empieza</span>'}</p>
+    <p class="hint">Es secreta: la verás una puerta a la vez, el día que toque.</p></div>`;
+}
+const codeBox=()=>`<div class="code"><span class="hint" style="flex-basis:100%">Tu código personal, para entrar desde otro celular. No se lo muestres a tu pareja.</span><code>${esc(me.secret)}</code><button class="ghost" id="copyCode">Copiar</button></div>`;
+
+$('#mine').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.edit){editing[t.dataset.edit]=true;renderLists()}
-  else if(t.dataset.cancel){editing[t.dataset.cancel]=false;renderLists()}
-  else if(t.dataset.save){const p=t.dataset.save;collect(p);editing[p]=false;writeList(p);renderLists();toast(filled(p)===12?'Lista guardada y cerrada.':`Guardado: ${filled(p)} de 12.`)}
+  if(DEMO&&t.id!=='copyCode'&&t.id!=='edit'&&t.id!=='cancel'){toast('Esto es un ejemplo: no se guarda nada.');return}
+  if(t.id==='start')claim();
+  else if(t.id==='recBtn')recover();
+  else if(t.id==='edit'){editing=true;renderMe()}
+  else if(t.id==='cancel'){editing=false;renderMe()}
+  else if(t.id==='save')saveList();
+  else if(t.id==='copyCode'){try{await navigator.clipboard.writeText(me.secret);toast('Código copiado. Guárdalo en tus notas.')}catch(_){toast('Selecciona el código y cópialo.')}}
 });
-$('#lists').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('n-')){const p=e.target.id.slice(2);const h=e.target.closest('.card').querySelector('h2');h.textContent='Lista de '+(e.target.value.trim()||FALLBACK[p])}});
-$('#arm').onclick=arm;
-$('#reset').onclick=()=>confirmBox('¿Mezclar de nuevo? Las puertas se cerrarán y el orden cambiará.',arm);
+
+async function claim(){
+  const name=$('#myName').value.trim();if(!name){toast('Escribe tu nombre');return}
+  const secret=rnd(20);let p=null;
+  try{await fs.runTransaction(store,async tx=>{const s=await tx.get(mref);const ps=(s.data()||{}).personas||{};p=!ps.a?'a':!ps.b?'b':null;if(!p)return;tx.update(mref,{['personas.'+p]:{name,n:0,listo:false}})});}
+  catch(err){console.error(err);toast('No se pudo conectar');return}
+  if(!p){toast('Ya hay dos personas en este calendario');return}
+  me={p,secret};saveMe();myList={p,name,items:blank()};
+  fs.setDoc(listRef(),myList).catch(()=>{});
+  renderMe();toast(`¡Hola, ${name}! Ahora escribe tus 12 acciones.`);
+}
+async function recover(){
+  const code=$('#rec').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(code.length<16){toast('Ese código no es válido');return}
+  try{const s=await fs.getDoc(fs.doc(store,'adviento',cid,'listas',code));
+    if(!s.exists()){toast('No encontré ese código en este calendario');return}
+    const d=s.data();me={p:d.p,secret:code};saveMe();myList={p:d.p,name:d.name||'',items:norm(d.items)};renderMe();renderCal();toast('¡Listo, entraste con tu código!')}
+  catch(err){toast('No encontré ese código en este calendario')}
+}
+const listRef=()=>fs.doc(store,'adviento',cid,'listas',me.secret);
+async function saveList(){
+  const name=$('#myName2').value.trim()||pname(me.p);
+  const items=Array.from({length:12},(_,i)=>({t:$('#t'+i).value.trim(),k:$('#k'+i).value}));
+  const n=filled(items),btn=$('#save');btn.disabled=true;btn.textContent='Guardando…';
+  myList={p:me.p,name,items};
+  try{
+    const b=fs.writeBatch(store);
+    b.set(listRef(),myList);
+    if(n===12){
+      const mix=sh(items);let j=0;
+      main.asig.split('').forEach((q,i)=>{if(q===me.p){const d=mix[j++];b.set(fs.doc(store,'adviento',cid,'dias',String(i+1)),{abre:fs.Timestamp.fromMillis(openAt(i+1)),t:d.t,k:d.k,p:me.p})}});
+    }
+    b.update(mref,{['personas.'+me.p]:{name,n,listo:n===12}});
+    await b.commit();
+    for(const k in days)if(days[k].p===me.p)delete days[k];
+    editing=false;toast(n===12?'¡Lista sellada! Tus sorpresas ya están en las puertas.':`Guardado: llevas ${n} de 12.`);loadDays();
+  }catch(err){console.error(err);toast('No se pudo guardar, revisa tu conexión');btn.disabled=false;btn.textContent='Guardar mi lista';return}
+  renderMe();
+}
+
+function loadDays(){
+  if(!fs||!main)return;
+  for(let n=1;n<=24;n++){
+    if(days[n]||loading[n]||!avail(n)||!ready(main.asig[n-1]))continue;
+    loading[n]=1;
+    fs.getDoc(fs.doc(store,'adviento',cid,'dias',String(n))).then(s=>{if(s.exists())days[n]=s.data()}).catch(()=>{}).finally(()=>{delete loading[n];renderCal()});
+  }
+}
+
+function render(){renderCal();if($('#t0'))$('#theirs').innerHTML=me?partnerCard(other(me.p)):partnerCard(null);else renderMe();
+  $('#v-cal').hidden=tab!=='cal';$('#v-me').hidden=tab!=='me';
+  $('#tab-cal').setAttribute('aria-selected',tab==='cal');$('#tab-me').setAttribute('aria-selected',tab==='me')}
 $('#tab-cal').onclick=()=>{tab='cal';render()};
-$('#tab-list').onclick=()=>{tab='list';render()};
-$('#goLists').onclick=()=>{tab='list';render()};
+$('#tab-me').onclick=()=>{tab='me';render()};
 
-// Cada calendario tiene su propio código en el enlace (#código)
-let cid=(location.hash||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'');
-if(cid.length<12){const a=new Uint8Array(12);crypto.getRandomValues(a);cid=Array.from(a,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');history.replaceState(null,'','#'+cid)}
-LSKEY=LS+'-'+cid;
-const shareUrl=location.href.split('#')[0]+'#'+cid;
-$('#shareUrl').textContent=shareUrl;
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl);toast('Enlace copiado. Envíaselo a tu esposa.')}catch(e){toast('Copia el enlace manualmente.')}};
+/* ---------- ejemplo ---------- */
+function demo(){
+  $('#demoBar').hidden=false;setStatus('Modo ejemplo',true);
+  nowFn=()=>Date.UTC(2026,11,9,16);
+  const A=[['Ver una peli navideña con canchita y chocolate','hacer'],['Comprar panetón y hacer una chocolatada','comprar'],['Armar el nacimiento juntos','hacer'],['Paseo de noche por el Circuito Mágico del Agua','hacer'],['Comprar una esfera nueva para el árbol','comprar'],['Hornear galletas de jengibre','hacer'],['Comprar pijamas navideños a juego','comprar'],['Karaoke de villancicos en la sala','hacer'],['Comprar flores de Pascua para la casa','comprar'],['Desayuno en la cama para el otro','hacer'],['Comprar un regalo de menos de S/20 para el otro','comprar'],['Hacer un álbum de fotos de nuestro 2026','hacer']];
+  const B=[['Escribirnos una carta y leerla en voz alta','hacer'],['Comprar luces nuevas para el balcón','comprar'],['Picnic al atardecer en el malecón','hacer'],['Noche de juegos de mesa con premio','hacer'],['Comprar juguetes para donar','comprar'],['Cena a la luz de velas en casa','hacer'],['Comprar tarjetas y escribir a la familia','comprar'],['Maratón de películas con mantita','hacer'],['Tomarnos una foto navideña con el árbol','hacer'],['Comprar los ingredientes de la cena del 24','comprar'],['Ver Larcomar iluminado y tomar un helado','hacer'],['Abrazo largo y planear un viaje para 2027','hacer']];
+  const asig='abbaababbaababbaabababba';let ia=0,ib=0;
+  main={year:2026,asig,personas:{a:{name:'Carlos',n:12,listo:true},b:{name:'María',n:12,listo:true}},opened:{},done:{}};
+  asig.split('').forEach((p,i)=>{const x=p==='a'?A[ia++]:B[ib++];days[i+1]={t:x[0],k:x[1],p}});
+  [1,2,3,4,5,6,7,8].forEach(n=>main.opened[n]=1);[1,2,4,5,7].forEach(n=>main.done[n]=1);
+  me={p:'a',secret:'ejemplo-sin-codigo-real'};myList={p:'a',name:'Carlos',items:A.map(x=>({t:x[0],k:x[1]}))};
+  render();
+}
 
-loadLocal();
-if(!st.cal)tab='list';
+/* ---------- inicio ---------- */
 render();
-setInterval(()=>renderCal(),60000);
-
-const setStatus=m=>{$('#status').textContent=m};
-(async()=>{
-  if(!FIREBASE_CONFIG.projectId){setStatus('Falta configurar Firebase: por ahora se guarda solo en este navegador.');return}
-  let fs;
+setInterval(()=>{renderCal();loadDays()},60000);
+if(DEMO)demo();
+else (async()=>{
   try{
     const V='10.12.2';
     const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
     fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-    const fb=app.initializeApp(FIREBASE_CONFIG);
-    const store=fs.getFirestore(fb);
-    const ref=fs.doc(store,'adviento',cid);
-    await fs.setDoc(ref,{creado:Date.now()},{merge:true});
-    db={fs,ref};
-  }catch(e){console.error(e);setStatus('No se pudo conectar con Firebase; se guarda solo en este navegador.');return}
+    store=fs.getFirestore(app.initializeApp(FIREBASE_CONFIG));
+    mref=fs.doc(store,'adviento',cid);
+    await fs.runTransaction(store,async tx=>{const s=await tx.get(mref);
+      if(!s.exists()||!(s.data()||{}).asig){
+        const asig=Array.from({length:12},()=>rint(2)?'ab':'ba').join('');
+        const year=new Date(Date.now()-5*3600e3).getUTCFullYear();
+        tx.set(mref,{creado:Date.now(),year,asig,personas:{},opened:{},done:{}});
+      }});
+    if(me){const s=await fs.getDoc(listRef());myList=s.exists()?{p:me.p,name:s.data().name||'',items:norm(s.data().items)}:{p:me.p,name:'',items:blank()}}
+  }catch(err){console.error(err);setStatus('No se pudo conectar con Firebase. Revisa las reglas o tu conexión.');return}
   let first=true;
-  const timer=setTimeout(()=>setStatus('Conexión lenta; se muestra lo guardado en este navegador.'),10000);
-  fs.onSnapshot(db.ref,s=>{
-    clearTimeout(timer);setStatus('Guardado en línea y compartido entre los dos.');
-    const d=s.exists()?s.data():{};
-    const L=d.lists||{};
-    P.forEach(p=>{if(!editing[p]&&L[p])st.lists[p]=norm(L[p])});
-    st.cal=d.cal?clone(d.cal):null;
-    if(first&&st.cal&&!editing.a&&!editing.b)tab='cal';
-    first=false;saveLocal();render();
-  },e=>{console.error(e);clearTimeout(timer);setStatus('Sin conexión con Firebase; revisa las reglas de Firestore.')});
+  const timer=setTimeout(()=>setStatus('Conexión lenta…'),10000);
+  fs.onSnapshot(mref,s=>{
+    clearTimeout(timer);setStatus('En línea y compartido',true);
+    const d=s.data()||{};main={year:d.year,asig:d.asig,personas:d.personas||{},opened:{...(d.opened||{})},done:{...(d.done||{})}};
+    if(first){first=false;if(!me||!ready(me.p))tab=me?'me':(ready('a')&&ready('b')?'cal':'me')}
+    render();loadDays();
+  },err=>{console.error(err);clearTimeout(timer);setStatus('Sin conexión con Firebase. Revisa las reglas de Firestore.')});
 })();
 }
 </script>
